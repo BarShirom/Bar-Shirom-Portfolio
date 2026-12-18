@@ -29,8 +29,8 @@ export default function ProjectActions({ project }: { project: Project }) {
     if (!project.demo && !project.source && !project.featuredImage) return null;
 
     return <div className="work-actions">
-        {project.demo && <a className="work-source" href={project.demo} target="_blank" rel="noreferrer">
-            Try live demo <span aria-hidden="true">↗</span><span className="sr-only"> for {project.name} (opens in a new tab)</span>
+        {project.demo && <a className="work-source work-demo" href={project.demo} target="_blank" rel="noreferrer">
+            {project.id === 'ray' ? 'Open Ray' : 'Try live demo'} <span aria-hidden="true">↗</span><span className="sr-only"> for {project.name} (opens in a new tab)</span>
         </a>}
         {project.source && <a className="work-source" href={project.source} target="_blank" rel="noreferrer">
             View source <span aria-hidden="true">↗</span><span className="sr-only"> for {project.name} (opens in a new tab)</span>

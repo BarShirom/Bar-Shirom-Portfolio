@@ -91,7 +91,7 @@ function AntIllustration() {
 
 const captions: Record<IllustrationId, string> = {
   'sales-agent': 'Illustration · Synthetic move details',
-  ray: 'Illustration · Synthetic care activity',
+  ray: 'Development preview · Example feeding station and report',
   ant: 'Planned flow · Illustrative providers',
 };
 

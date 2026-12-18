@@ -1,6 +1,7 @@
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import { profile, education } from '../../data/profileData';
 import type { TimelineEntry } from '../../data/profileData';
+import { projects } from '../../data/projectsData';
 import Portfolio from '../portfolio/Portfolio';
 import AboutMe from '../aboutMe/AboutMe';
 import Skills from '../skills/Skills';
@@ -15,16 +16,19 @@ function Timeline({ entries }: {
   </li>)}</ol>;
 }
 export default function Home() {
+    const agent = projects.find(project => project.id === 'sales-agent');
     return <>
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-copy shell">
         <h1 id="hero-title">
           <span className="hero-intro">Hi, I'm Bar Shirom</span>{' '}
-          <span className="hero-role">Full Stack Developer</span>{' '}
-          <span className="hero-building">building AI powered products</span>
+          <span className="hero-role">Full-Stack Developer</span>{' '}
+          <span className="hero-building">building AI-powered products</span>
         </h1>
         <div className="hero-actions">
-          <a className="button" href="#projects">View Projects <span aria-hidden="true">↘</span></a>
+          {agent?.demo && <a className="button" href={agent.demo} target="_blank" rel="noreferrer">
+            Try the Moving Sales Agent <span aria-hidden="true">↗</span><span className="sr-only"> (Hebrew demo, opens in a new tab)</span>
+          </a>}
           <a className="social-link" href={profile.github} target="_blank" rel="noreferrer"><FaGithub aria-hidden="true"/>GitHub <span className="sr-only">(opens in a new tab)</span></a>
           <a className="social-link" href={profile.linkedin} target="_blank" rel="noreferrer"><FaLinkedinIn aria-hidden="true"/>LinkedIn <span className="sr-only">(opens in a new tab)</span></a>
         </div>

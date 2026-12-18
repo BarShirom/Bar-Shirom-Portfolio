@@ -4,11 +4,11 @@ export const profile = {
     location: 'Bat Yam, Israel',
     github: 'https://github.com/BarShirom',
     linkedin: 'https://www.linkedin.com/in/bar-shirom/',
-    headline: 'Full Stack Developer building AI powered products.',
+    headline: 'Full-Stack Developer building AI-powered products.',
     about: [
-        'Full Stack Developer building AI powered products. I build end-to-end web applications using React, TypeScript and Node.js, from frontend and backend development to APIs, SQL and NoSQL databases, Docker, AWS and cloud deployment.',
-        'Starting in October 2026, I’ll be studying AI Engineering at the Hebrew University of Jerusalem, with a focus on machine learning, deep learning, LLMs, RAG, AI agents and production AI systems.',
-        'I enjoy turning real-world problems and ideas into working products, from initial concept through development and deployment.',
+        'I’m a full-stack developer studying AI Engineering at the Hebrew University of Jerusalem. I build web applications with React, TypeScript and Node.js, and I’m exploring how language models can help people in their day-to-day work.',
+        'My background in sales and support shapes how I build software. If a customer says a wardrobe might need to be dismantled, I want the mover to see that uncertainty before quoting a price. That distinction guided how I designed my sales agent.',
+        'I also build websites for local businesses. For a moving company and a civil engineer, I designed the path from finding the right service to starting a conversation on WhatsApp.',
     ],
 };
 export interface TimelineEntry {
@@ -18,7 +18,7 @@ export interface TimelineEntry {
     detail?: string;
 }
 export const education: TimelineEntry[] = [
-    { title: 'AI Engineering professional program', organization: 'Hebrew University Executive Education', period: 'Enrolled · Starting October 20, 2026', detail: 'Planned curriculum: machine learning, deep learning, LLMs, RAG, and AI agents.' },
+    { title: 'AI Engineering professional program', organization: 'Hebrew University Executive Education', period: 'October 2026 – Present', detail: 'The program covers machine learning, deep learning, large language models (LLMs), retrieval-augmented generation (RAG), AI agents and deployment.' },
     { title: 'Full Stack Web Development', organization: 'Yaniv Arad, Tech Training Labs', period: 'January to April 2024 · 64 hours' },
     { title: 'Full Stack Web Development', organization: 'iNT College', period: 'July 2022 to July 2023 · 564 hours' },
     { title: 'B.A. Political Science & International Relations', organization: 'The Open University of Israel', period: 'October 2018 to October 2022' },

@@ -13,6 +13,7 @@ export default function Navbar() {
     <div className="shell nav-inner">
       <nav aria-label="Main navigation">
         <Link to="/#projects">Projects</Link>
+        <Link to="/#client-work">Client Work</Link>
         <Link to="/#about">About</Link>
         <Link to="/#contact" className="nav-contact">Contact <span aria-hidden="true">↗</span></Link>
       </nav>

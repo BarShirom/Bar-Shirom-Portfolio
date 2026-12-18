@@ -21,28 +21,28 @@ export interface Project {
     demo?: string;
     decisions: string[];
     verification: string;
-    next: string;
+    next?: string;
     featuredImage?: ProjectImage;
     gallery?: ProjectImage[];
 }
 
 const agentGallery: ProjectImage[] = [
-    { src: '/images/agent-01-customer-conversation.jpg', caption: '01 / Customer conversation: collecting missing move details.', alt: 'Hebrew demo conversation with a customer message and a follow up question about dropoff details.' },
-    { src: '/images/agent-02-structured-lead.jpg', caption: '02 / Structured lead: known details retained; missing information stays visible.', alt: 'Structured inventory, pickup and dropoff details, and requested date in the Hebrew demo.' },
-    { src: '/images/agent-03-owner-pricing.jpg', caption: '03 / Owner pricing: a partial calculation with unpriced work made explicit.', alt: 'Owner pricing view with a 950 ILS partial subtotal and components requiring manual review.' },
-    { src: '/images/agent-04-owner-finalization.jpg', caption: '04 / Finalization: the owner confirms the full scope and final price.', alt: 'Owner finalization form with a 1200 ILS price and unchecked scope confirmations.' },
-    { src: '/images/agent-05-accepted-awaiting-coordination.jpg', caption: '05 / Accepted quote: manual coordination is still required.', alt: 'Accepted 1200 ILS quote and coordination summary, separate from the original partial subtotal.' },
+    { src: '/images/agent-01-customer-conversation.jpg', caption: '01 / Customer conversation with follow-up questions.', alt: 'Hebrew demo conversation with a customer message and a follow up question about dropoff details.' },
+    { src: '/images/agent-02-structured-lead.jpg', caption: '02 / Collected details and unanswered questions.', alt: 'Structured inventory, pickup and dropoff details, and requested date in the Hebrew demo.' },
+    { src: '/images/agent-03-owner-pricing.jpg', caption: '03 / Partial estimate and items still needing a price.', alt: 'Owner pricing view with a 950 ILS partial subtotal and components requiring manual review.' },
+    { src: '/images/agent-04-owner-finalization.jpg', caption: '04 / Owner review of the scope and final price.', alt: 'Owner finalization form with a 1200 ILS price and unchecked scope confirmations.' },
+    { src: '/images/agent-05-accepted-awaiting-coordination.jpg', caption: '05 / Accepted quote awaiting scheduling.', alt: 'Accepted 1200 ILS quote and coordination summary, separate from the original partial subtotal.' },
 ];
 
 export const projects: Project[] = [
     {
         id: 'sales-agent',
         name: 'Moving Services Sales Agent',
-        category: 'Applied AI / Sales workflow',
-        tagline: 'From customer conversations to owner-approved quotes.',
-        description: 'An AI-assisted sales workflow that turns incomplete moving enquiries into structured leads and owner-approved quotes. The public demo covers information collection, deterministic pricing, owner review and customer acceptance.',
-        engineeringDistinction: 'AI extracts facts. Rules calculate prices. The owner approves.',
-        currentBuild: 'Public demo deployed. Lead and conversation sessions are temporary and held in memory.',
+        category: 'Featured project · Applied AI',
+        tagline: 'From a customer message to a moving quote.',
+        description: 'I built a sales agent that reads a moving request in Hebrew, identifies missing details and asks follow-up questions. In the demo, you can play both sides of the conversation and review the quote as the mover.',
+        engineeringDistinction: 'AI extracts the details. Pricing rules calculate costs. The mover approves the final quote.',
+        currentBuild: 'The demo keeps conversations in memory for the session.',
         workflow: ['Customer message', 'Structured details', 'Pricing recommendation', 'Owner review & approval', 'Customer acceptance', 'Pending manual coordination'],
         workflowNote: 'Acceptance does not reserve a date or crew.',
         tech: ['React', 'TypeScript', 'Node.js / Express', 'OpenAI API', 'Zod', 'Docker', 'AWS'],
@@ -54,59 +54,60 @@ export const projects: Project[] = [
         source: 'https://github.com/BarShirom/moving-services-sales-agent',
         demo: 'https://sales.barshirom.com/',
         decisions: [
-            'OpenAI Structured Outputs constrain extraction to a schema. Zod and domain checks validate values before lead updates; application logic tracks missing details and chooses follow up questions.',
+            'OpenAI Structured Outputs constrain extraction to a schema. Zod and domain checks validate values before updating the request. The app tracks missing details and chooses follow-up questions.',
             'Deterministic rules calculate supported costs. Unpriced work stays visible so the owner can confirm the full scope and final price before sending a quote.',
             'Versioned quotes bind acceptance to the approved scope. Acceptance creates a pending-coordination summary without reserving a date or crew.',
             'Docker Compose packages the interface and API for the AWS Lightsail demo, with images in ECR and Caddy serving HTTPS.',
         ],
-        verification: 'Regression tests reject outdated quotes after move details change and require owner acknowledgement of unpriced work before finalizing a partial calculation. Offline tests use fixture responses; they do not measure live model accuracy.',
+        verification: 'Regression tests reject outdated quotes after move details change and require owner acknowledgement of unpriced work before finalizing a partial calculation. Offline tests use sample responses. Measuring live model accuracy requires separate evaluation.',
         next: 'Add persistent business records and external integrations for follow-up and coordination.',
         featuredImage: agentGallery[2],
         gallery: agentGallery,
     },
     {
         id: 'ray',
-        name: 'RAY',
-        category: 'Community care / Full-stack application',
-        tagline: 'Make Stray Cats Visible',
-        description: 'Inspired by my experience feeding and caring for community cats, RAY brings feeding stations, routine activity, and reports of animals in need into a shared map.',
-        engineeringDistinction: 'Separate feeding and incident-report workflows, supported by authenticated APIs and validated data.',
-        workflow: ['Find a location', 'Feeding update or report', 'Activity and report status'],
-        tech: ['React', 'TypeScript', 'Redux Toolkit', 'Leaflet', 'Node.js / Express', 'PostgreSQL preview'],
-        stack: [
-            { category: 'Existing application', items: 'React, Redux Toolkit, Leaflet, Express, JWT, Zod and the MongoDB runtime.' },
-            { category: 'Local database preview', items: 'PostgreSQL, PostGIS, Drizzle, SQL migrations and Docker Compose.' },
-            { category: 'Private-media preview', items: 'AWS S3, signed uploads and reads, image validation and attachment rules.' },
-        ],
+        name: 'Ray',
+        category: 'Community care · Interactive map',
+        tagline: 'Make stray cats visible.',
+        description: 'I started Ray after feeding stray cats in my neighborhood. The map lets people share where they left food, flag a cat that needs help and see which reports have been resolved.',
+        engineeringDistinction: 'A shared map helps volunteers see who is handling each report.',
+        workflow: ['Pin a location', 'Post a report', 'Volunteer to help', 'Mark it resolved'],
+        tech: ['React', 'TypeScript', 'Leaflet', 'Node.js / Express', 'MongoDB'],
         source: 'https://github.com/BarShirom/ray',
-        decisions: [
-            'Redux Toolkit connects map interactions to Express APIs. Authentication and Zod validation support the care workflows; feeding updates do not create incident reports.',
-            'Normal startup uses MongoDB. A separate PostgreSQL/PostGIS preview uses Drizzle schemas and versioned SQL migrations in a local Docker environment.',
-            'Private S3 media uses signed uploads and reads, validated images and attachment rules. Upload, display, refresh and API-restart persistence have been exercised locally.',
+        demo: 'https://ray-opal.vercel.app/',
+        stack: [
+            { category: 'Map', items: 'React, TypeScript, Redux Toolkit and Leaflet.' },
+            { category: 'Reports', items: 'Express, MongoDB, JWT and Cloudinary.' },
+            { category: 'Development preview', items: 'PostgreSQL, PostGIS, Drizzle and private Amazon S3 storage.' },
         ],
-        verification: 'Core map and care workflows are in development, alongside a local PostgreSQL and private-media preview.',
-        next: 'Complete the remaining preview checks and production configuration for the database and private-media release.',
+        decisions: [
+            'I used Leaflet to let people pinpoint a location and Redux Toolkit to keep the map and report filters in sync.',
+            'A report can move from new to in progress to resolved. The person who posted it and the person helping can be different people.',
+            'I’m testing feeding station logs separately from incident reports so a routine feeding does not open a new case.',
+        ],
+        verification: 'The public version has a report form and map. Feeding stations, spatial queries and private media storage are part of a separate development preview.',
+        next: 'Finish checking the database migration and private image uploads before releasing the new version.',
     },
     {
         id: 'ant',
         name: 'ANT',
-        category: 'Local services / Marketplace',
-        tagline: 'Connecting service requests with local businesses.',
-        description: 'A mobile-first platform in development for moving, delivery, and related services. ANT is being built around structured requests, business profiles, and a clear path from a request to an agreed service.',
-        engineeringDistinction: 'Relational models connect businesses with service categories and areas.',
-        currentBuild: 'Email/password sign-in and profile screens; business and service schemas and access policies are prepared.',
+        category: 'Local services · Prototype',
+        tagline: 'Helping customers find a local service provider.',
+        description: 'I built a mobile-first prototype for local services. Customers can browse a service catalog, and businesses can register and specify what they offer and where they work.',
+        engineeringDistinction: 'Service categories and coverage areas give each request a clear scope.',
         workflowLabel: 'Planned marketplace flow',
-        workflow: ['Request', 'Relevant businesses', 'Offer review', 'Coordination'],
-        tech: ['React', 'TypeScript', 'Vite', 'React Router', 'Supabase', 'PostgreSQL'],
+        workflow: ['Service request', 'Local providers', 'Offer review', 'Coordination'],
+        tech: ['React', 'TypeScript', 'Vite', 'Supabase', 'PostgreSQL'],
         stack: [
             { category: 'Interface', items: 'React, TypeScript, Vite and React Router.' },
-            { category: 'Data foundation', items: 'Supabase Auth, PostgreSQL migrations and row-level access policies.' },
+            { category: 'Accounts', items: 'Supabase Auth and user profiles.' },
+            { category: 'Database', items: 'PostgreSQL migrations and row-level security policies.' },
         ],
         decisions: [
-            'Supabase email/password integration, session handling and account UI are implemented in the application. Profile loading follows the authenticated user.',
-            'SQL migrations define profiles, businesses, service categories and areas, with row-level policies and column privileges. The profile-creation migration is prepared for application.',
+            'I divided business registration into smaller steps so providers could complete it on a phone.',
+            'I modeled businesses, services and locations separately in PostgreSQL. A provider can cover several areas and offer more than one service.',
+            'Supabase Auth identifies the user, and row-level security policies control which records they can access.',
         ],
-        verification: 'The current build focuses on authentication UI and data foundations. The profile migration has not yet been applied remotely.',
-        next: 'Structured requests and offer review are the next product workflow. The illustration shows this planned direction.',
+        verification: 'Development is paused. The illustration shows how customers could compare offers and arrange a service in a future version.',
     },
 ];
