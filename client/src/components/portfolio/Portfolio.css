@@ -80,6 +80,15 @@
 .projects-section .work-verification { padding:16px 20px; border-left:3px solid var(--work-accent); background:var(--work-tint); border-radius:0 8px 8px 0; }
 .projects-section .work-verification h4 { font-size:.9375rem; margin-bottom:8px; }
 .projects-section .work-next { margin-top:20px; }
+/* Keep the two shorter case studies level until one is expanded. */
+@media(min-width:951px) {
+  .work-features:not(:has(.work-details[open])) .work-feature:not(.work-feature-sales-agent) { align-self:stretch; display:flex; flex-direction:column; }
+  .projects-section .work-feature:not(.work-feature-sales-agent) .work-feature-main { flex:1; grid-template-rows:auto 1fr; }
+  .projects-section .work-illustration--ant { align-self:stretch; display:grid; grid-template-rows:1fr auto; }
+  .projects-section .wi-ant { display:grid; grid-template-rows:auto 1fr auto 1fr auto 1fr; }
+  .projects-section .wi-request { display:flex; flex-direction:column; justify-content:center; }
+  .projects-section .wi-providers { height:100%; }
+}
 @media(max-width:1100px) {
   .projects-section .work-feature-main { gap:24px; padding:24px; }
   .projects-section .work-feature-heading { margin-inline:24px; }

@@ -75,7 +75,7 @@ async function run() {
     check(fixture.querySelectorAll('a').length === 2 && hasNoEmptyLinks(), 'A project with both destinations renders two usable links.');
 
     await render({ id: 'ray', demo: demoUrl, source: sourceUrl });
-    check(hasSafeDestination(action('Open Ray'), demoUrl) && hasContext(action('Open Ray')), 'The public map opens with its own accessible action.');
+    check(hasSafeDestination(action('Open app'), demoUrl) && hasContext(action('Open app')), 'The public map opens with its own accessible action.');
     check(!action('Try live demo'), 'The map is distinct from the agent demo.');
 
     await render({ source: sourceUrl });

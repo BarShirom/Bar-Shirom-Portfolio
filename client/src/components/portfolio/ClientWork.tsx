@@ -6,7 +6,7 @@ const clients = [
         name: 'Rick & GO',
         url: 'https://rick-and-go.vercel.app/',
         description: 'I built a Hebrew website for a Tel Aviv moving and handyman business. Customers can browse services, request a quote on WhatsApp or call directly from their phone.',
-        tech: ['React', 'TypeScript', 'Vite', 'CSS', 'React Icons', 'Vercel'],
+        tech: ['React', 'TypeScript', 'Vite', 'CSS', 'Vercel'],
         desktop: { width: 1440, height: 900, alt: 'Rick & GO homepage with a moving truck illustration and options to call or request a quote.' },
         mobile: { width: 390, height: 844, alt: 'Rick & GO on a phone with the WhatsApp and call buttons above the illustration.' },
     },

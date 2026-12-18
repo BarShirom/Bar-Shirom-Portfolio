@@ -30,7 +30,7 @@ export default function ProjectActions({ project }: { project: Project }) {
 
     return <div className="work-actions">
         {project.demo && <a className="work-source work-demo" href={project.demo} target="_blank" rel="noreferrer">
-            {project.id === 'ray' ? 'Open Ray' : 'Try live demo'} <span aria-hidden="true">↗</span><span className="sr-only"> for {project.name} (opens in a new tab)</span>
+            {project.id === 'ray' ? 'Open app' : 'Try live demo'} <span aria-hidden="true">↗</span><span className="sr-only"> for {project.name} (opens in a new tab)</span>
         </a>}
         {project.source && <a className="work-source" href={project.source} target="_blank" rel="noreferrer">
             View source <span aria-hidden="true">↗</span><span className="sr-only"> for {project.name} (opens in a new tab)</span>
